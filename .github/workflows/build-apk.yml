@@ -13,7 +13,7 @@ on:
         required: true
         default: "com.example.app"
       icon:
-        description: "ชื่อไฟล์ไอคอน เช่น shop.png"
+        description: "ไอคอน: ลิงก์ https:// หรือชื่อไฟล์ เช่น shop.png"
         required: false
         default: "icon.png"
       confirm:
@@ -71,13 +71,23 @@ jobs:
           ICON: ${{ inputs.icon }}
         run: |
           if [ -z "$ICON" ]; then exit 0; fi
-          if [ -f "$ICON" ]; then
-            cp "$ICON" app/assets/icon.png
-            cd app && npx capacitor-assets generate --android
-          elif [ "$ICON" != "icon.png" ]; then
+          if [[ "$ICON" == https://* ]]; then
+            curl -fsSL --proto '=https' --max-filesize 10000000 -o downloaded-icon "$ICON"
+            SRC=downloaded-icon
+          elif [ -f "$ICON" ]; then
+            SRC="$ICON"
+          elif [ "$ICON" = "icon.png" ]; then
+            exit 0
+          else
             echo "ไม่พบไฟล์ไอคอน: $ICON"
             exit 1
           fi
+          case "$(file -b --mime-type "$SRC")" in
+            image/png) cp "$SRC" app/assets/icon.png ;;
+            image/jpeg) cp "$SRC" app/assets/icon.jpg ;;
+            *) echo "ไอคอนต้องเป็นรูป PNG หรือ JPG (ลิงก์ต้องเปิดแล้วเป็นรูปโดยตรง)"; exit 1 ;;
+          esac
+          cd app && npx capacitor-assets generate --android
       - name: Build
         working-directory: app
         run: |
