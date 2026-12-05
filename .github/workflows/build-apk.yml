@@ -12,6 +12,10 @@ on:
         description: "รหัสแอป เช่น com.mycompany.app"
         required: true
         default: "com.example.app"
+      icon:
+        description: "ชื่อไฟล์ไอคอน เช่น shop.png"
+        required: false
+        default: "icon.png"
       confirm:
         description: "ฉันเป็นเจ้าของเว็บนี้ หรือได้รับอนุญาตแล้ว"
         type: boolean
@@ -62,11 +66,17 @@ jobs:
           npm install @capacitor/core@7 @capacitor/android@7
           npm install -D @capacitor/cli@7 @capacitor/assets@3
           npx cap add android
-      - name: Add icon (optional icon.png)
+      - name: Add icon
+        env:
+          ICON: ${{ inputs.icon }}
         run: |
-          if [ -f icon.png ]; then
-            cp icon.png app/assets/icon.png
+          if [ -z "$ICON" ]; then exit 0; fi
+          if [ -f "$ICON" ]; then
+            cp "$ICON" app/assets/icon.png
             cd app && npx capacitor-assets generate --android
+          elif [ "$ICON" != "icon.png" ]; then
+            echo "ไม่พบไฟล์ไอคอน: $ICON"
+            exit 1
           fi
       - name: Build
         working-directory: app
