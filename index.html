@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แปลงเว็บเป็น APK</title>
+<style>
+body{margin:0;padding:16px;font-family:system-ui,sans-serif;line-height:1.7;background:#f3f4f6;color:#111827}
+main{max-width:560px;margin:auto;background:#fff;padding:20px;border-radius:14px;overflow-wrap:anywhere}
+li{margin-bottom:10px}
+a.btn{display:block;text-align:center;background:#2563eb;color:#fff;padding:13px;border-radius:8px;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<h1>แปลงเว็บเป็น APK</h1>
+<p>สร้างแอป Android จากเว็บของคุณด้วยบัญชี GitHub ของคุณเอง</p>
+<a class="btn" href="https://github.com/gzcripts/apk/generate">สร้างแอปของฉัน</a>
+<h2>วิธีใช้</h2>
+<ol>
+<li><b>กดใช้ template</b><br>สมัครหรือเข้าสู่ระบบ GitHub แล้วกดลิงก์หรือปุ่มสร้างด้านบน ตั้งชื่อ repository ของคุณ</li>
+<li><b>ใส่ไอคอน (ไม่บังคับ)</b><br>อัปโหลดรูปชื่อ icon.png ขนาด 1024×1024 ไว้หน้าแรกของ repository</li>
+<li><b>สั่งสร้างแอป</b><br>ไปที่แท็บ Actions &gt; Build APK &gt; Run workflow กรอก URL ชื่อแอป รหัสแอป และติ๊กยืนยันสิทธิ์</li>
+<li><b>ดาวน์โหลด</b><br>รอจนขึ้นเครื่องหมายถูกสีเขียว เปิดรอบนั้น แล้วดาวน์โหลด apk ที่หัวข้อ Artifacts</li>
+<li><b>ติดตั้ง</b><br>แตก ZIP แล้วเปิด app-debug.apk บน Android และอนุญาตการติดตั้งจากแหล่งที่ไม่รู้จัก</li>
+</ol>
+<h2>ข้อควรรู้</h2>
+<ul>
+<li>ใช้กับเว็บของคุณเองหรือเว็บที่ได้รับอนุญาตเท่านั้น ห้ามใช้ทำแอปแอบอ้างหรือหลอกลวง</li>
+<li>APK เป็นรุ่นทดสอบ ยังขึ้น Google Play ไม่ได้ และเมื่อติดตั้งเวอร์ชันใหม่อาจต้องถอนของเก่าก่อน</li>
+<li>บางฟังก์ชันของเว็บ เช่น ล็อกอินด้วย Google การดาวน์โหลดไฟล์ หรือการแจ้งเตือน อาจใช้ในแอปไม่ได้</li>
+<li>ถ้า repository เป็นสาธารณะ คนอื่นอาจเห็นข้อมูลที่กรอกในบันทึกการ build</li>
+<li>iPhone: ไม่ได้สร้างแอปให้ ใช้ Safari &gt; แชร์ &gt; เพิ่มไปยังหน้าจอโฮม</li>
+</ul>
+</main>
+</body>
+</html>
